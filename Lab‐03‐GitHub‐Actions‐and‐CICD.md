@@ -1,6 +1,82 @@
-<html>
-<body>
-<!--StartFragment--><h1><span>Lab 03 – GitHub Actions and CI/CD</span></h1><h2><span>1. Lab Overview</span></h2><p><strong><span>Objective:</span></strong><span> Learn Continuous Integration (CI) and Continuous Delivery/Deployment (CD) concepts and automate network configuration validation using GitHub Actions.</span></p><p><span>In this lab, we created a GitHub Actions workflow that automatically executes a Bash validation script whenever changes are pushed to the main branch or a Pull Request targets the main branch.</span></p><p><strong><span>Environment:</span></strong></p><ul><li><p><span>Platform: GitHub</span></p></li><li><p><span>Repository: </span><code><span>maheshi-netlab/network-cloud-devops-labs</span></code></p></li><li><p><span>Workflow engine: GitHub Actions</span></p></li><li><p><span>Runner: </span><code><span>ubuntu-latest</span></code></p></li><li><p><span>Validation language: Bash</span></p></li><li><p><span>Validation script: </span><code><span>scripts/validate_network_config.sh</span></code></p></li></ul><h2><span>2. What is CI/CD?</span></h2><p><span>CI/CD is a software development practice that automates code integration, testing, and delivery.</span></p><h3><span>Continuous Integration (CI)</span></h3><p><span>Continuous Integration automatically validates code whenever developers push changes or create Pull Requests.</span></p><p><span>Examples:</span></p><ul><li><p><span>Validate configuration files.</span></p></li><li><p><span>Run shell scripts.</span></p></li><li><p><span>Execute Python tests.</span></p></li><li><p><span>Check Terraform configuration.</span></p></li><li><p><span>Detect errors before merging changes.</span></p></li></ul><h3><span>Continuous Delivery (CD)</span></h3><p><span>Continuous Delivery ensures that validated changes are ready for deployment through a controlled release process.</span></p><h3><span>Continuous Deployment</span></h3><p><span>Continuous Deployment automatically releases validated changes into the target environment without a separate manual deployment approval step.</span></p><h3><span>Network Security Use Case</span></h3><p><span>Imagine multiple network engineers updating firewall policies.</span></p><p><span>A CI/CD pipeline can:</span></p><ol start="1"><li><p><span>Detect a configuration change.</span></p></li><li><p><span>Validate the configuration.</span></p></li><li><p><span>Run automated security checks.</span></p></li><li><p><span>Report failures.</span></p></li><li><p><span>Allow approved changes to proceed through the deployment process.</span></p></li></ol><p><span>This helps reduce configuration errors and unreviewed changes.</span></p><h2><span>3. What is GitHub Actions?</span></h2><p><span>GitHub Actions is an automation platform integrated into GitHub.</span></p><p><span>It allows engineers to automate workflows such as:</span></p><ul><li><p><span>Configuration validation.</span></p></li><li><p><span>Script execution.</span></p></li><li><p><span>Unit testing.</span></p></li><li><p><span>Infrastructure-as-Code validation.</span></p></li><li><p><span>Build and deployment processes.</span></p></li></ul><p><span>A GitHub Actions workflow is defined using a YAML file.</span></p><h3><span>Workflow File Location</span></h3><pre><code><span>.github/workflows/network-security-validation.yml</span></code></pre><p><span>GitHub automatically detects workflow YAML files stored inside </span><code><span>.github/workflows/</span></code><span>.</span></p><h2><span>4. GitHub Actions Architecture</span></h2><p><span>The basic execution flow is:</span></p><pre><code><span>Developer
+# Lab 03 – GitHub Actions and CI/CD
+
+## 1. Lab Overview
+
+**Objective:** Learn Continuous Integration (CI) and Continuous Delivery/Deployment (CD) concepts and automate network configuration validation using GitHub Actions.
+
+In this lab, we created a GitHub Actions workflow that automatically executes a Bash validation script whenever changes are pushed to the main branch or a Pull Request targets the main branch.
+
+**Environment:**
+- Platform: GitHub
+- Repository: `maheshi-netlab/network-cloud-devops-labs`
+- Workflow engine: GitHub Actions
+- Runner: `ubuntu-latest`
+- Validation language: Bash
+- Validation script: `scripts/validate_network_config.sh`
+
+## 2. What is CI/CD?
+
+CI/CD is a software development practice that automates code integration, testing, and delivery.
+
+### Continuous Integration (CI)
+
+Continuous Integration automatically validates code whenever developers push changes or create Pull Requests.
+
+Examples:
+- Validate configuration files.
+- Run shell scripts.
+- Execute Python tests.
+- Check Terraform configuration.
+- Detect errors before merging changes.
+
+### Continuous Delivery (CD)
+
+Continuous Delivery ensures that validated changes are ready for deployment through a controlled release process.
+
+### Continuous Deployment
+
+Continuous Deployment automatically releases validated changes into the target environment without a separate manual deployment approval step.
+
+### Network Security Use Case
+
+Imagine multiple network engineers updating firewall policies.
+
+A CI/CD pipeline can:
+1. Detect a configuration change.
+2. Validate the configuration.
+3. Run automated security checks.
+4. Report failures.
+5. Allow approved changes to proceed through the deployment process.
+
+This helps reduce configuration errors and unreviewed changes.
+
+## 3. What is GitHub Actions?
+
+GitHub Actions is an automation platform integrated into GitHub.
+
+It allows engineers to automate workflows such as:
+- Configuration validation.
+- Script execution.
+- Unit testing.
+- Infrastructure-as-Code validation.
+- Build and deployment processes.
+
+A GitHub Actions workflow is defined using a YAML file.
+
+### Workflow File Location
+
+```text
+.github/workflows/network-security-validation.yml
+```
+
+GitHub automatically detects workflow YAML files stored inside `.github/workflows/`.
+
+## 4. GitHub Actions Architecture
+
+The basic execution flow is:
+
+```text
+Developer
    |
    v
 Git Push / Pull Request
@@ -32,16 +108,354 @@ Validation Result
  SUCCESS             FAILURE
    |                  |
    v                  v
- Workflow Pass     Workflow Failed</span></code></pre><h3><span>Important Components</span></h3>
-Component | Description
--- | --
-Workflow | Defines the automation process
-Event | Triggers workflow execution
-Job | Collection of steps executed together
-Runner | Machine that executes the job
-Step | Individual task inside a job
-Action | Reusable automation component
+ Workflow Pass     Workflow Failed
+```
 
-<h2><span>11. Network Security Automation Use Cases</span></h2><p><span>GitHub Actions can support network and security engineering workflows.</span></p><p><span>Examples:</span></p><p><strong><span>Firewall configuration validation</span></strong></p><ul><li><p><span>Check required security parameters.</span></p></li><li><p><span>Detect missing or invalid rules.</span></p></li><li><p><span>Validate configuration files before merging.</span></p></li></ul><p><strong><span>Terraform validation</span></strong></p><ul><li><p><span>Run </span><code><span>terraform fmt</span></code><span>.</span></p></li><li><p><span>Run </span><code><span>terraform validate</span></code><span>.</span></p></li><li><p><span>Execute security scanning tools.</span></p></li></ul><p><strong><span>Python network automation</span></strong></p><ul><li><p><span>Run Python unit tests.</span></p></li><li><p><span>Validate API response handling.</span></p></li><li><p><span>Check network configuration data.</span></p></li></ul><p><strong><span>Cloud security</span></strong></p><ul><li><p><span>Validate AWS Security Group configuration.</span></p></li><li><p><span>Check Azure NSG rules.</span></p></li><li><p><span>Validate cloud networking infrastructure code.</span></p></li></ul><p><span>These are potential extensions of the pipeline; they were not all implemented in this lab.</span></p><h2><span>12. Key Learning Outcomes</span></h2><p><span>After completing Lab 03, I learned:</span></p><ul><li><p><span>What CI/CD means.</span></p></li><li><p><span>The difference between Continuous Integration, Continuous Delivery, and Continuous Deployment.</span></p></li><li><p><span>How GitHub Actions works.</span></p></li><li><p><span>How to create workflow YAML files.</span></p></li><li><p><span>How workflow triggers work.</span></p></li><li><p><span>How jobs, steps, actions, and runners operate.</span></p></li><li><p><span>How to execute Bash scripts automatically.</span></p></li><li><p><span>How to detect invalid network configuration through CI.</span></p></li><li><p><span>How to inspect workflow logs and troubleshoot failures.</span></p></li><li><p><span>How Pull Requests can be protected by automated validation.</span></p></li></ul><h2><span>13. Interview and KT Questions</span></h2><p><strong><span>Q1. What is CI/CD?</span></strong></p><p><span>CI/CD is a set of practices that automates integration, testing, and delivery of software or infrastructure changes.</span></p><p><strong><span>Q2. What is GitHub Actions?</span></strong></p><p><span>GitHub Actions is GitHub's automation platform used to execute workflows based on repository events.</span></p><p><strong><span>Q3. What is a runner?</span></strong></p><p><span>A runner is the machine that executes GitHub Actions jobs.</span></p><p><strong><span>Q4. What is the purpose of </span></strong><code><strong><span>actions/checkout@v4</span></strong></code><strong><span>?</span></strong></p><p><span>It checks out the repository so workflow steps can access its files.</span></p><p><strong><span>Q5. What happens when a validation script exits with code 1?</span></strong></p><p><span>The workflow step fails, and the job normally fails unless failure handling is explicitly configured.</span></p><p><strong><span>Q6. What is the difference between a job and a step?</span></strong></p><p><span>A job is a collection of steps. A step is an individual task executed within a job.</span></p><p><strong><span>Q7. Why should configuration validation happen before merging?</span></strong></p><p><span>It detects problems early and reduces the chance of invalid changes entering the main branch.</span></p><p><strong><span>Q8. Can GitHub Actions automate Terraform?</span></strong></p><p><span>Yes. It can run formatting, validation, testing, security scanning, and deployment workflows for Terraform projects.</span></p><h2><span>14. Lab Completion</span></h2><p><strong><span>Status:</span></strong><span> Completed</span></p><p><strong><span>Workflow:</span></strong><span> </span><code><span>network-security-validation.yml</span></code></p><p><strong><span>Validation Script:</span></strong><span> </span><code><span>scripts/validate_network_config.sh</span></code></p><p><strong><span>Key Activities:</span></strong></p><ul><li><p><span>Created GitHub Actions workflow.</span></p></li><li><p><span>Configured push and pull request triggers.</span></p></li><li><p><span>Executed Bash validation automatically.</span></p></li><li><p><span>Tested successful validation.</span></p></li><li><p><span>Tested deliberate validation failure.</span></p></li><li><p><span>Corrected the configuration and verified successful execution.</span></p></li><li><p><span>Merged the validated Pull Request.</span></p></li></ul><p><strong><span>Next Lab:</span></strong><span> Lab 04 – Bash Automation, ShellCheck and Script Quality</span></p><p><strong><span>Learning Path:</span></strong></p><p><span>Linux → Git → Bash → JSON → Python → REST APIs → Terraform → Cloud Networking → CI/CD → DevSecOps</span></p><!--EndFragment-->
-</body>
-</html>
+### Important Components
+
+| Component | Description |
+|---|---|
+| Workflow | Defines the automation process |
+| Event | Triggers workflow execution |
+| Job | Collection of steps executed together |
+| Runner | Machine that executes the job |
+| Step | Individual task inside a job |
+| Action | Reusable automation component |
+
+## 5. Create the GitHub Actions Workflow
+
+Created the following file:
+
+**File:** `.github/workflows/network-security-validation.yml`
+
+### Workflow Configuration
+
+```yaml
+name: Network Security Configuration Validation
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate-network-config:
+    name: Validate Network Configuration
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Make Validation Script Executable
+        run: chmod +x scripts/validate_network_config.sh
+
+      - name: Run Network Configuration Validation
+        run: bash scripts/validate_network_config.sh
+```
+
+## 6. Understand the YAML Configuration
+
+### Workflow Name
+
+```yaml
+name: Network Security Configuration Validation
+```
+
+Defines the workflow name displayed in the GitHub Actions interface.
+
+### Trigger Events
+
+```yaml
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+```
+
+The workflow runs when:
+- A commit is pushed to `main`.
+- A Pull Request targets `main`.
+
+### Job Definition
+
+```yaml
+jobs:
+  validate-network-config:
+```
+
+Defines a job named `validate-network-config`.
+
+### Runner
+
+```yaml
+runs-on: ubuntu-latest
+```
+
+GitHub executes the job on an Ubuntu-hosted runner.
+
+### Checkout Action
+
+```yaml
+- name: Checkout Repository
+  uses: actions/checkout@v4
+```
+
+Downloads the repository content into the runner's workspace so the workflow can access files and scripts.
+
+### Make Script Executable
+
+```yaml
+- name: Make Validation Script Executable
+  run: chmod +x scripts/validate_network_config.sh
+```
+
+Adds execute permission to the Bash validation script.
+
+### Execute Validation
+
+```yaml
+- name: Run Network Configuration Validation
+  run: bash scripts/validate_network_config.sh
+```
+
+Executes the validation script.
+
+If the script exits with code `0`, the step succeeds. A non-zero exit code causes the step and normally the job to fail.
+
+## 7. CI/CD Testing
+
+We tested the workflow with both valid and invalid network configuration values.
+
+### Test 1 – Valid Configuration
+
+The configuration file contained:
+
+```ini
+DNS_PRIMARY=208.67.222.222
+DNS_SECONDARY=208.67.220.220
+MANAGEMENT_PROTOCOL=SSH
+```
+
+Expected result:
+
+```text
+PASS: Primary DNS configured
+PASS: Secondary DNS configured
+PASS: SSH management configured
+VALIDATION SUCCESSFUL
+```
+
+**Result:** Workflow passed.
+
+### Test 2 – Invalid Configuration
+
+We deliberately modified the DNS configuration to introduce an invalid or missing value.
+
+The workflow executed the Bash validation script and detected the problem.
+
+Expected result:
+
+```text
+FAIL: Primary DNS missing
+VALIDATION FAILED
+```
+
+**Result:** Workflow failed as expected.
+
+This confirmed that the pipeline could prevent invalid configuration changes from passing validation.
+
+### Test 3 – Correct the Configuration
+
+We restored the correct DNS value, pushed the changes, and verified the workflow again.
+
+**Result:** Workflow passed successfully.
+
+The Pull Request was then merged after validation.
+
+## 8. GitHub Actions Interface
+
+To review workflow execution:
+
+1. Open the GitHub repository.
+2. Select the Actions tab.
+3. Open Network Security Configuration Validation.
+4. Select the latest workflow run.
+5. Review the job and individual step logs.
+6. Confirm whether each step passed or failed.
+
+### Status Indicators
+
+| Status | Meaning |
+|---|---|
+| Green check | Workflow succeeded |
+| Red cross | Workflow failed |
+| Yellow indicator | Workflow is running or waiting |
+
+## 9. Common Troubleshooting
+
+### Issue 1 – Workflow does not trigger
+
+Check:
+- Workflow file is under `.github/workflows/`.
+- YAML syntax is valid.
+- The branch matches the configured trigger.
+- The workflow file has been committed and pushed.
+
+### Issue 2 – Permission denied
+
+Possible error:
+
+```text
+Permission denied
+```
+
+Solution:
+
+```bash
+chmod +x scripts/validate_network_config.sh
+```
+
+The workflow already includes this step.
+
+### Issue 3 – Validation script fails
+
+Check:
+- Configuration file path.
+- Required configuration values.
+- Script logic.
+- Exit code.
+
+Run locally:
+
+```bash
+bash scripts/validate_network_config.sh
+echo $?
+```
+
+### Issue 4 – GitHub Actions workflow permission problem
+
+Check repository settings and workflow permissions.
+
+For this lab, the required workflow permission was corrected so the workflow could execute successfully.
+
+Avoid granting unnecessary permissions. Follow the principle of least privilege.
+
+## 10. GitHub Actions vs Jenkins
+
+| Feature | GitHub Actions | Jenkins |
+|---|---|---|
+| Hosting | GitHub-hosted or self-hosted runners | Usually self-managed |
+| Configuration | YAML | Jenkinsfile / Groovy |
+| Integration | Native GitHub integration | Integrations and plugins |
+| Maintenance | Managed runners available | Infrastructure maintenance often required |
+| Use cases | CI/CD and repository automation | General-purpose automation and CI/CD |
+
+## 11. Network Security Automation Use Cases
+
+GitHub Actions can support network and security engineering workflows.
+
+Examples:
+
+**Firewall configuration validation**
+- Check required security parameters.
+- Detect missing or invalid rules.
+- Validate configuration files before merging.
+
+**Terraform validation**
+- Run `terraform fmt`.
+- Run `terraform validate`.
+- Execute security scanning tools.
+
+**Python network automation**
+- Run Python unit tests.
+- Validate API response handling.
+- Check network configuration data.
+
+**Cloud security**
+- Validate AWS Security Group configuration.
+- Check Azure NSG rules.
+- Validate cloud networking infrastructure code.
+
+These are potential extensions of the pipeline; they were not all implemented in this lab.
+
+## 12. Key Learning Outcomes
+
+After completing Lab 03, I learned:
+
+- What CI/CD means.
+- The difference between Continuous Integration, Continuous Delivery, and Continuous Deployment.
+- How GitHub Actions works.
+- How to create workflow YAML files.
+- How workflow triggers work.
+- How jobs, steps, actions, and runners operate.
+- How to execute Bash scripts automatically.
+- How to detect invalid network configuration through CI.
+- How to inspect workflow logs and troubleshoot failures.
+- How Pull Requests can be protected by automated validation.
+
+## 13. Interview and KT Questions
+
+**Q1. What is CI/CD?**
+
+CI/CD is a set of practices that automates integration, testing, and delivery of software or infrastructure changes.
+
+**Q2. What is GitHub Actions?**
+
+GitHub Actions is GitHub's automation platform used to execute workflows based on repository events.
+
+**Q3. What is a runner?**
+
+A runner is the machine that executes GitHub Actions jobs.
+
+**Q4. What is the purpose of `actions/checkout@v4`?**
+
+It checks out the repository so workflow steps can access its files.
+
+**Q5. What happens when a validation script exits with code 1?**
+
+The workflow step fails, and the job normally fails unless failure handling is explicitly configured.
+
+**Q6. What is the difference between a job and a step?**
+
+A job is a collection of steps. A step is an individual task executed within a job.
+
+**Q7. Why should configuration validation happen before merging?**
+
+It detects problems early and reduces the chance of invalid changes entering the main branch.
+
+**Q8. Can GitHub Actions automate Terraform?**
+
+Yes. It can run formatting, validation, testing, security scanning, and deployment workflows for Terraform projects.
+
+## 14. Lab Completion
+
+**Status:** Completed
+
+**Workflow:** `network-security-validation.yml`
+
+**Validation Script:** `scripts/validate_network_config.sh`
+
+**Key Activities:**
+- Created GitHub Actions workflow.
+- Configured push and pull request triggers.
+- Executed Bash validation automatically.
+- Tested successful validation.
+- Tested deliberate validation failure.
+- Corrected the configuration and verified successful execution.
+- Merged the validated Pull Request.
+
+**Next Lab:** Lab 04 – Bash Automation, ShellCheck and Script Quality
+
+**Learning Path:**
+
+Linux → Git → Bash → JSON → Python → REST APIs → Terraform → Cloud Networking → CI/CD → DevSecOps
