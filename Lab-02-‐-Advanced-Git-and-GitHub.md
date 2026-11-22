@@ -1,20 +1,383 @@
-<html>
-<body>
-<!--StartFragment--><h1><span>Lab 02 – Advanced Git and GitHub</span></h1><h2><span>1. Lab Overview</span></h2><p><strong><span>Objective:</span></strong><span> Understand advanced Git operations and collaborative development workflows using GitHub.</span></p><p><span>In this lab, we practiced creating branches, modifying files, committing changes, opening pull requests, merging changes, and resolving merge conflicts.</span></p><p><strong><span>Environment:</span></strong></p><ul><li><p><span>OS: openSUSE Leap 15.5 (KodeKloud Sandbox)</span></p></li><li><p><span>Git version: 2.35.3</span></p></li><li><p><span>Platform: GitHub</span></p></li><li><p><span>Repository: </span><code><span>maheshi-netlab/network-cloud-devops-labs</span></code></p></li></ul><h2><span>2. Git Branching</span></h2><h3><span>What is a Git Branch?</span></h3><p><span>A branch is an independent line of development. It allows engineers to work on new features or configuration changes without directly modifying the main branch.</span></p><h3><span>Important Branch Commands</span></h3><p><span>Create a branch:</span></p><pre><code><span>git branch feature/lab02-git-workflow</span></code></pre><p><span>Switch to a branch:</span></p><pre><code><span>git checkout feature/lab02-git-workflow</span></code></pre><p><span>Create and switch in one command:</span></p><pre><code><span>git checkout -b feature/lab02-git-workflow</span></code></pre><p><span>List branches:</span></p><pre><code><span>git branch</span></code></pre><p><span>Switch back to main:</span></p><pre><code><span>git checkout main</span></code></pre><h3><span>Network Security Use Case</span></h3><p><span>Suppose an engineer needs to update firewall rules.</span></p><p><span>Instead of directly changing the production configuration in </span><code><span>main</span></code><span>, create a separate branch:</span></p><pre><code><span>git checkout -b feature/firewall-policy-update</span></code></pre><p><span>Make and test the changes, then submit a pull request for review.</span></p><h2><span>3. Git Commit Workflow</span></h2><p><span>A commit records a snapshot of changes in the repository.</span></p><h3><span>Commands</span></h3><p><span>Check working-tree status:</span></p><pre><code><span>git status</span></code></pre><p><span>Stage a specific file:</span></p><pre><code><span>git add network-security.conf</span></code></pre><p><span>Stage all changes:</span></p><pre><code><span>git add .</span></code></pre><p><span>Commit changes:</span></p><pre><code><span>git commit -m "Update network security configuration"</span></code></pre><p><span>View commit history:</span></p><pre><code><span>git log --oneline</span></code></pre><h3><span>Recommended Workflow</span></h3><ol start="1"><li><p><span>Create a feature branch.</span></p></li><li><p><span>Modify configuration or script files.</span></p></li><li><p><span>Review changes.</span></p></li><li><p><span>Stage the changes.</span></p></li><li><p><span>Commit with a meaningful message.</span></p></li><li><p><span>Push the branch to GitHub.</span></p></li></ol><h2><span>4. GitHub Pull Requests</span></h2><h3><span>What is a Pull Request?</span></h3><p><span>A Pull Request (PR) is a request to merge changes from one branch into another branch.</span></p><p><span>It allows other engineers to review changes before they become part of the main codebase.</span></p><h3><span>Pull Request Workflow</span></h3><ol start="1"><li><p><span>Push the feature branch to GitHub.</span></p></li><li><p><span>Open the GitHub repository.</span></p></li><li><p><span>Select Compare &amp; pull request.</span></p></li><li><p><span>Select the target branch (</span><code><span>main</span></code><span>).</span></p></li><li><p><span>Add a title and description.</span></p></li><li><p><span>Review the changed files.</span></p></li><li><p><span>Request approval or review.</span></p></li><li><p><span>Merge the pull request.</span></p></li></ol><h3><span>Why Pull Requests Matter in Network Security</span></h3><p><span>Pull requests provide a controlled process for reviewing:</span></p><ul><li><p><span>Firewall policy modifications.</span></p></li><li><p><span>Routing configuration changes.</span></p></li><li><p><span>Security group updates.</span></p></li><li><p><span>Terraform infrastructure changes.</span></p></li><li><p><span>Network automation scripts.</span></p></li></ul><p><span>This reduces the risk of unreviewed changes entering the main branch.</span></p><h2><span>5. Git Merge</span></h2><h3><span>What is Git Merge?</span></h3><p><span>Git merge combines changes from one branch into another branch.</span></p><p><span>Example:</span></p><pre><code><span>git checkout main
-git merge feature/lab02-git-workflow</span></code></pre><p><span>In our lab, changes were merged into the main branch through GitHub Pull Requests.</span></p><h2><span>6. Merge Conflict Resolution</span></h2><h3><span>What is a Merge Conflict?</span></h3><p><span>A merge conflict occurs when Git cannot automatically combine changes from different branches.</span></p><p><span>For example, two engineers modify the same firewall configuration line differently.</span></p><h3><span>Example Conflict</span></h3><pre><code><span>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+# Lab 02 – Advanced Git and GitHub
+
+## 1. Lab Overview
+
+**Objective:** Understand advanced Git operations and collaborative development workflows using GitHub.
+
+In this lab, we practiced creating branches, modifying files, committing changes, opening pull requests, merging changes, and resolving merge conflicts.
+
+**Environment:**
+- OS: openSUSE Leap 15.5 (KodeKloud Sandbox)
+- Git version: 2.35.3
+- Platform: GitHub
+- Repository: `maheshi-netlab/network-cloud-devops-labs`
+
+## 2. Git Branching
+
+### What is a Git Branch?
+
+A branch is an independent line of development. It allows engineers to work on new features or configuration changes without directly modifying the main branch.
+
+### Important Branch Commands
+
+Create a branch:
+
+```bash
+git branch feature/lab02-git-workflow
+```
+
+Switch to a branch:
+
+```bash
+git checkout feature/lab02-git-workflow
+```
+
+Create and switch in one command:
+
+```bash
+git checkout -b feature/lab02-git-workflow
+```
+
+List branches:
+
+```bash
+git branch
+```
+
+Switch back to main:
+
+```bash
+git checkout main
+```
+
+### Network Security Use Case
+
+Suppose an engineer needs to update firewall rules.
+
+Instead of directly changing the production configuration in `main`, create a separate branch:
+
+```bash
+git checkout -b feature/firewall-policy-update
+```
+
+Make and test the changes, then submit a pull request for review.
+
+## 3. Git Commit Workflow
+
+A commit records a snapshot of changes in the repository.
+
+### Commands
+
+Check working-tree status:
+
+```bash
+git status
+```
+
+Stage a specific file:
+
+```bash
+git add network-security.conf
+```
+
+Stage all changes:
+
+```bash
+git add .
+```
+
+Commit changes:
+
+```bash
+git commit -m "Update network security configuration"
+```
+
+View commit history:
+
+```bash
+git log --oneline
+```
+
+### Recommended Workflow
+
+1. Create a feature branch.
+2. Modify configuration or script files.
+3. Review changes.
+4. Stage the changes.
+5. Commit with a meaningful message.
+6. Push the branch to GitHub.
+
+## 4. GitHub Pull Requests
+
+### What is a Pull Request?
+
+A Pull Request (PR) is a request to merge changes from one branch into another branch.
+
+It allows other engineers to review changes before they become part of the main codebase.
+
+### Pull Request Workflow
+
+1. Push the feature branch to GitHub.
+2. Open the GitHub repository.
+3. Select Compare & pull request.
+4. Select the target branch (`main`).
+5. Add a title and description.
+6. Review the changed files.
+7. Request approval or review.
+8. Merge the pull request.
+
+### Why Pull Requests Matter in Network Security
+
+Pull requests provide a controlled process for reviewing:
+- Firewall policy modifications.
+- Routing configuration changes.
+- Security group updates.
+- Terraform infrastructure changes.
+- Network automation scripts.
+
+This reduces the risk of unreviewed changes entering the main branch.
+
+## 5. Git Merge
+
+### What is Git Merge?
+
+Git merge combines changes from one branch into another branch.
+
+Example:
+
+```bash
+git checkout main
+git merge feature/lab02-git-workflow
+```
+
+In our lab, changes were merged into the main branch through GitHub Pull Requests.
+
+## 6. Merge Conflict Resolution
+
+### What is a Merge Conflict?
+
+A merge conflict occurs when Git cannot automatically combine changes from different branches.
+
+For example, two engineers modify the same firewall configuration line differently.
+
+### Example Conflict
+
+```text
+<<<<<<< HEAD
 ALLOW_HTTP=false
 =======
 ALLOW_HTTP=true
-&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/firewall-update</span></code></pre><p><span>Explanation:</span></p>
-Marker | Meaning
--- | --
-<<<<<<< HEAD | Beginning of the current branch's content
-======= | Separates the competing changes
->>>>>>> branch-name | End of the incoming branch's content
+>>>>>>> feature/firewall-update
+```
 
-<h2><span>10. Common Troubleshooting</span></h2><h3><span>Issue 1: Git identity is not configured</span></h3><p><span>Error:</span></p><pre><code><span>Author identity unknown</span></code></pre><p><span>Solution:</span></p><pre><code><span>git config --global user.name "maheshi-netlab"
-git config --global user.email "YOUR_GITHUB_EMAIL"</span></code></pre><p><span>Use the email associated with your GitHub account.</span></p><h3><span>Issue 2: Push rejected</span></h3><p><span>Possible reason: The remote branch contains changes that are not present locally.</span></p><p><span>Solution:</span></p><pre><code><span>git pull --rebase origin main
-git push origin main</span></code></pre><p><span>Review conflicts carefully if the rebase stops.</span></p><h3><span>Issue 3: Merge conflict</span></h3><p><span>Solution:</span></p><pre><code><span>git status</span></code></pre><p><span>Open the conflicting files, resolve the content, and then:</span></p><pre><code><span>git add .
-git commit -m "Resolve merge conflict"</span></code></pre><h3><span>Issue 4: Authentication failed</span></h3><p><span>For HTTPS Git operations, use an appropriately scoped GitHub Personal Access Token (PAT) when prompted for a password. Never share your PAT in scripts, chat, or repository files.</span></p><h2><span>11. Key Learning Outcomes</span></h2><p><span>After completing Lab 02, I learned:</span></p><ul><li><p><span>How Git branches work.</span></p></li><li><p><span>How to create and switch between branches.</span></p></li><li><p><span>How to commit and push changes.</span></p></li><li><p><span>How to create and review GitHub Pull Requests.</span></p></li><li><p><span>How to merge branches.</span></p></li><li><p><span>How to identify and resolve merge conflicts.</span></p></li><li><p><span>How to maintain secure configuration changes.</span></p></li><li><p><span>How to use GitHub Wiki for technical documentation.</span></p></li></ul><h2><span>12. Interview and KT Questions</span></h2><p><strong><span>Q1. What is the difference between Git and GitHub?</span></strong></p><p><span>Git is a version-control system. GitHub is a platform for hosting Git repositories and collaborating with other developers.</span></p><p><strong><span>Q2. Why do we use branches?</span></strong></p><p><span>Branches allow independent development without directly affecting the main branch.</span></p><p><strong><span>Q3. What is a Pull Request?</span></strong></p><p><span>A Pull Request proposes merging changes from one branch into another and enables review before merging.</span></p><p><strong><span>Q4. What causes a merge conflict?</span></strong></p><p><span>A conflict occurs when Git cannot automatically reconcile competing changes.</span></p><p><strong><span>Q5. How do you resolve a merge conflict?</span></strong></p><p><span>Review the conflicting content, select the correct result, remove conflict markers, stage the file, and commit the resolution.</span></p><p><strong><span>Q6. Why should firewall configuration changes go through Pull Requests?</span></strong></p><p><span>They provide visibility, peer review, and a controlled process for security-sensitive changes.</span></p><p><strong><span>Q7. What is the difference between </span></strong><code><strong><span>git fetch</span></strong></code><strong><span> and </span></strong><code><strong><span>git pull</span></strong></code><strong><span>?</span></strong></p><p><code><span>git fetch</span></code><span> downloads remote updates without integrating them into the current branch. </span><code><span>git pull</span></code><span> fetches and integrates those updates.</span></p><h2><span>13. Lab Completion</span></h2><p><strong><span>Status:</span></strong><span> Completed</span></p><p><strong><span>Key activities:</span></strong><span> Branching, Pull Requests, merging, conflict resolution, and GitHub Wiki documentation.</span></p><p><strong><span>Next Lab:</span></strong><span> Lab 03 – GitHub Actions and CI/CD</span></p><p><strong><span>Learning Path:</span></strong></p><p><span>Linux → Git → Bash → JSON → Python → REST APIs → Terraform → Cloud Networking → CI/CD → DevSecOps</span></p><!--EndFragment-->
-</body>
-</html>
+Explanation:
+
+| Marker | Meaning |
+|---|---|
+| `<<<<<<< HEAD` | Beginning of the current branch's content |
+| `=======` | Separates the competing changes |
+| `>>>>>>> branch-name` | End of the incoming branch's content |
+
+### Resolution Process
+
+1. Identify the conflicting file.
+2. Open the file.
+3. Review both versions.
+4. Decide which configuration should be retained.
+5. Remove Git conflict markers.
+6. Save the corrected file.
+7. Stage the resolved file.
+8. Commit the resolution.
+
+Commands:
+
+```bash
+git status
+git add network-security.conf
+git commit -m "Resolve network security configuration conflict"
+```
+
+### Our Lab Scenario
+
+We simulated a conflict involving network security configuration.
+
+The final configuration retained the stricter firewall policy:
+
+```text
+HTTPS=true
+HTTP=false
+DEBUG=false
+```
+
+The objective was to preserve secure settings while resolving competing changes.
+
+**Security lesson:** Never accept a conflicting firewall or network configuration blindly. Review the security impact before resolving the conflict.
+
+## 7. Git Remote and Push Operations
+
+### What is a Remote Repository?
+
+A remote repository is a version of the repository hosted on a platform such as GitHub.
+
+View configured remotes:
+
+```bash
+git remote -v
+```
+
+Push a branch:
+
+```bash
+git push -u origin feature/lab02-git-workflow
+```
+
+Push the main branch:
+
+```bash
+git push origin main
+```
+
+Pull the latest changes:
+
+```bash
+git pull origin main
+```
+
+The `-u` option sets the upstream branch for future push and pull operations.
+
+## 8. GitHub Wiki Documentation
+
+During this learning journey, we also started maintaining a GitHub Wiki as a technical knowledge base.
+
+The Wiki is useful for documenting:
+- Lab objectives and procedures.
+- Network engineering concepts.
+- Troubleshooting steps.
+- Commands and examples.
+- Interview and knowledge-transfer questions.
+
+**Repository Wiki:**
+
+https://github.com/maheshi-netlab/network-cloud-devops-labs/wiki
+
+## 9. Important Git Commands Reference
+
+| Command | Purpose |
+|---|---|
+| `git branch` | List branches |
+| `git checkout -b branch-name` | Create and switch to a branch |
+| `git checkout main` | Switch to main |
+| `git status` | Check working-tree status |
+| `git add .` | Stage changes |
+| `git commit -m "message"` | Create a commit |
+| `git log --oneline` | View commit history |
+| `git merge branch-name` | Merge a branch |
+| `git remote -v` | View remote repositories |
+| `git push` | Upload local commits |
+| `git pull` | Fetch and integrate remote changes |
+
+## 10. Common Troubleshooting
+
+### Issue 1: Git identity is not configured
+
+Error:
+
+```text
+Author identity unknown
+```
+
+Solution:
+
+```bash
+git config --global user.name "maheshi-netlab"
+git config --global user.email "YOUR_GITHUB_EMAIL"
+```
+
+Use the email associated with your GitHub account.
+
+### Issue 2: Push rejected
+
+Possible reason: The remote branch contains changes that are not present locally.
+
+Solution:
+
+```bash
+git pull --rebase origin main
+git push origin main
+```
+
+Review conflicts carefully if the rebase stops.
+
+### Issue 3: Merge conflict
+
+Solution:
+
+```bash
+git status
+```
+
+Open the conflicting files, resolve the content, and then:
+
+```bash
+git add .
+git commit -m "Resolve merge conflict"
+```
+
+### Issue 4: Authentication failed
+
+For HTTPS Git operations, use an appropriately scoped GitHub Personal Access Token (PAT) when prompted for a password. Never share your PAT in scripts, chat, or repository files.
+
+## 11. Key Learning Outcomes
+
+After completing Lab 02, I learned:
+
+- How Git branches work.
+- How to create and switch between branches.
+- How to commit and push changes.
+- How to create and review GitHub Pull Requests.
+- How to merge branches.
+- How to identify and resolve merge conflicts.
+- How to maintain secure configuration changes.
+- How to use GitHub Wiki for technical documentation.
+
+## 12. Interview and KT Questions
+
+**Q1. What is the difference between Git and GitHub?**
+
+Git is a version-control system. GitHub is a platform for hosting Git repositories and collaborating with other developers.
+
+**Q2. Why do we use branches?**
+
+Branches allow independent development without directly affecting the main branch.
+
+**Q3. What is a Pull Request?**
+
+A Pull Request proposes merging changes from one branch into another and enables review before merging.
+
+**Q4. What causes a merge conflict?**
+
+A conflict occurs when Git cannot automatically reconcile competing changes.
+
+**Q5. How do you resolve a merge conflict?**
+
+Review the conflicting content, select the correct result, remove conflict markers, stage the file, and commit the resolution.
+
+**Q6. Why should firewall configuration changes go through Pull Requests?**
+
+They provide visibility, peer review, and a controlled process for security-sensitive changes.
+
+**Q7. What is the difference between `git fetch` and `git pull`?**
+
+`git fetch` downloads remote updates without integrating them into the current branch. `git pull` fetches and integrates those updates.
+
+## 13. Lab Completion
+
+**Status:** Completed
+
+**Key activities:** Branching, Pull Requests, merging, conflict resolution, and GitHub Wiki documentation.
+
+**Next Lab:** Lab 03 – GitHub Actions and CI/CD
+
+**Learning Path:**
+
+Linux → Git → Bash → JSON → Python → REST APIs → Terraform → Cloud Networking → CI/CD → DevSecOps
