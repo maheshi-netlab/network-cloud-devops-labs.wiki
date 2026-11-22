@@ -1,27 +1,4 @@
-<html>
-<body>
-<!--StartFragment--><h1><span>Lab 01 – Linux and Git Fundamentals</span></h1><h2><span>1. Lab Overview</span></h2><p><strong><span>Objective:</span></strong><span> Learn basic Linux commands, understand Git fundamentals, and create a simple Bash script to validate network configuration.</span></p><p><strong><span>Environment:</span></strong></p><ul><li><p><span>OS: openSUSE Leap 15.5 (KodeKloud Sandbox)</span></p></li><li><p><span>Shell: Bash</span></p></li><li><p><span>Git version: 2.35.3</span></p></li></ul><h2><span>2. Linux Fundamentals</span></h2><p><span>Linux is widely used in network infrastructure, firewalls, proxy servers, cloud platforms, and security appliances.</span></p><h3><span>Essential Linux Commands</span></h3>
-Command | Purpose
--- | --
-pwd | Display current directory
-ls -l | List files and permissions
-cd | Change directory
-mkdir | Create a directory
-touch | Create an empty file
-cat | Display file contents
-cp | Copy files
-mv | Move or rename files
-rm | Remove files
-grep | Search for matching text
-chmod | Change file permissions
-whoami | Display current user
-ip addr | Display network interfaces
-ip route | Display routing table
-ping | Test IP reachability
-
-<p><span>Check the previous command's exit code:</span></p><pre><code><span>echo $?</span></code></pre><p><span>This is useful in automation and CI/CD pipelines because a non-zero exit code can indicate a failed validation.</span></p><h2><span>7. GitHub Repository</span></h2><p><strong><span>Repository:</span></strong><span> </span><a href="https://github.com/maheshi-netlab/network-cloud-devops-labs"><span>network-cloud-devops-labs</span></a></p><p><strong><span>Lab 01 commit:</span></strong><span> </span><code><span>4654f9c</span></code></p><p><span>Commit message:</span></p><pre><code><span>Lab 01: Add network configuration validation automation</span></code></pre><h2><span>8. Key Learning Outcomes</span></h2><p><span>After completing this lab, I learned:</span></p><ul><li><p><span>Basic Linux navigation and file-management commands.</span></p></li><li><p><span>How to inspect network interfaces and routing tables.</span></p></li><li><p><span>Git repository initialization and version control.</span></p></li><li><p><span>How to create and execute Bash scripts.</span></p></li><li><p><span>How to validate network configuration values.</span></p></li><li><p><span>How exit codes support automated validation.</span></p></li><li><p><span>How to push scripts and configuration files to GitHub.</span></p></li></ul><h2><span>9. Interview and KT Questions</span></h2><p><strong><span>Q1. What is the difference between Linux and Bash?</span></strong></p><p><span>Linux is an operating system kernel; Bash is a command-line shell used to execute commands and scripts.</span></p><p><strong><span>Q2. What is the purpose of </span></strong><code><strong><span>chmod +x</span></strong></code><strong><span>?</span></strong></p><p><span>It adds execute permission to a file.</span></p><p><strong><span>Q3. What is the purpose of Git?</span></strong></p><p><span>Git tracks changes to files and supports collaboration and version control.</span></p><p><strong><span>Q4. What does exit code 0 indicate?</span></strong></p><p><span>Successful execution.</span></p><p><strong><span>Q5. Why do network engineers use Bash scripting?</span></strong></p><p><span>To automate repetitive tasks such as configuration checks, log analysis, connectivity tests, and operational validation.</span></p><p><strong><span>Q6. Does checking a DNS IP in a configuration file prove that DNS is working?</span></strong></p><p><span>No. It only verifies that the value is configured. A separate DNS query is needed to test resolution.</span></p><h2><span>10. Lab Status</span></h2><p><strong><span>Status:</span></strong><span> Completed</span></p><p><strong><span>Next Lab:</span></strong><span> Lab 02 – Advanced Git and GitHub</span></p><p><strong><span>Learning Path:</span></strong><span> Linux → Git → Bash → JSON → Python → REST APIs → Terraform → Cloud Networking → CI/CD → DevSecOps</span></p><!--EndFragment-->
-</body>
-</html># Lab 01 – Linux and Git Fundamentals
+# Lab 01 – Linux and Git Fundamentals
 
 ## 1. Lab Overview
 
@@ -193,7 +170,7 @@ This is useful in automation and CI/CD pipelines because a non-zero exit code ca
 
 ## 7. GitHub Repository
 
-**Repository:** [[network-cloud-devops-labs](https://github.com/maheshi-netlab/network-cloud-devops-labs)](https://github.com/maheshi-netlab/network-cloud-devops-labs)
+**Repository:** [network-cloud-devops-labs](https://github.com/maheshi-netlab/network-cloud-devops-labs)
 
 **Lab 01 commit:** `4654f9c`
 
